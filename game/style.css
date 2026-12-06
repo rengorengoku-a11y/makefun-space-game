@@ -1,0 +1,278 @@
+/* FARLIGHT — the interface around the starfield. Deep indigo, amber accents,
+   quiet type: the chrome should feel like a ship's bridge, not a web page. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05070f;
+  color: #e8eefc;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+/* The top bar: title on the left, gauges and figures on the right. */
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: linear-gradient(rgba(5, 8, 18, 0.85), rgba(5, 8, 18, 0));
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-title {
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-size: 15px;
+  color: #ffb454;
+  white-space: nowrap;
+}
+
+.hud-title span {
+  color: #93a5cf;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.hud-gauges {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gauge-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #93a5cf;
+}
+
+.gauge-bar {
+  width: 90px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.2s ease;
+}
+
+.gauge-fill.fuel { background: #ffb454; }
+.gauge-fill.hull { background: #5eead4; }
+.gauge-fill.low { background: #f87171; }
+
+.gauge-value {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  min-width: 26px;
+}
+
+.figure {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #93a5cf;
+}
+
+.figure span:last-child {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#clock-text.low { color: #f87171; }
+
+/* The discovery log: a quiet panel at the right, newest first. */
+#log-panel {
+  position: fixed;
+  top: 56px;
+  right: 16px;
+  width: 300px;
+  max-height: 46vh;
+  overflow: hidden;
+  background: rgba(5, 8, 18, 0.72);
+  border: 1px solid rgba(142, 162, 200, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#log-panel h2 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #93a5cf;
+  font-weight: 600;
+}
+
+#log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+#log li {
+  padding: 4px 0;
+  border-top: 1px solid rgba(142, 162, 200, 0.16);
+  color: #d7e0f5;
+}
+
+#log li:first-child { color: #ffe9c4; }
+
+#dock-hint {
+  display: none;
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: rgba(94, 234, 212, 0.14);
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  border-radius: 6px;
+  font-size: 12px;
+  color: #5eead4;
+}
+
+/* The controls strip along the bottom. */
+#hint-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 16px;
+  background: linear-gradient(rgba(5, 8, 18, 0), rgba(5, 8, 18, 0.85));
+  font-size: 12px;
+  color: #93a5cf;
+  z-index: 5;
+}
+
+#hint-bar b { color: #e8eefc; font-weight: 600; }
+
+#mute-button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(142, 162, 200, 0.4);
+  color: #e8eefc;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#mute-button:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* The overlay screens: title, pause, mission over. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 5, 12, 0.55);
+  z-index: 10;
+}
+
+.overlay.hidden { display: none; }
+
+.overlay-card {
+  max-width: 620px;
+  margin: 0 20px;
+  padding: 36px 44px;
+  text-align: center;
+  background: rgba(8, 12, 26, 0.88);
+  border: 1px solid rgba(255, 180, 84, 0.35);
+  border-radius: 12px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #93a5cf;
+}
+
+.overlay-card h1 {
+  margin: 0;
+  font-size: 56px;
+  letter-spacing: 0.22em;
+  color: #ffb454;
+}
+
+.overlay-card h1.won { color: #5eead4; }
+
+#over-title { font-size: 40px; }
+
+.tagline {
+  margin: 4px 0 18px;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: #c9d6f2;
+}
+
+.brief {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d7e0f5;
+}
+
+.controls {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #93a5cf;
+}
+
+.start {
+  margin: 0;
+  font-size: 14px;
+  color: #ffe9c4;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.score {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: #ffe9c4;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARLIGHT — Survey of the Vireo Reach</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- The HUD: gauges and figures across the top, the discovery log at right. -->
+<header id="hud">
+  <div class="hud-title">FARLIGHT <span>· Survey of the Vireo Reach</span></div>
+  <div class="hud-gauges">
+    <div class="gauge">
+      <span class="gauge-label">FUEL</span>
+      <div class="gauge-bar"><div id="fuel-bar" class="gauge-fill fuel"></div></div>
+      <span id="fuel-text" class="gauge-value">120</span>
+    </div>
+    <div class="gauge">
+      <span class="gauge-label">HULL</span>
+      <div class="gauge-bar"><div id="hull-bar" class="gauge-fill hull"></div></div>
+      <span id="hull-text" class="gauge-value">100</span>
+    </div>
+    <div class="figure"><span class="figure-label">ORE</span><span id="ore-text">0</span></div>
+    <div class="figure"><span class="figure-label">DATA</span><span id="data-text">0</span></div>
+    <div class="figure"><span class="figure-label">SITES</span><span id="sites-text">0 / 7</span></div>
+    <div class="figure"><span class="figure-label">CLOCK</span><span id="clock-text">7:00</span></div>
+  </div>
+</header>
+
+<aside id="log-panel">
+  <h2>DISCOVERY LOG</h2>
+  <ul id="log"></ul>
+  <div id="dock-hint">DOCKED — refuelling, repairing, selling ore</div>
+</aside>
+
+<footer id="hint-bar">
+  <span><b>W A S D</b> / arrows — fly</span>
+  <span><b>Click</b> — autopilot to a point</span>
+  <span><b>Space</b> — mine an asteroid</span>
+  <span><b>S</b> — brake</span>
+  <span><b>P</b> — pause</span>
+  <button id="mute-button" type="button">Sound: on</button>
+</footer>
+
+<!-- Title screen -->
+<section id="screen-title" class="overlay">
+  <div class="overlay-card">
+    <p class="eyebrow">A survey of the far dark</p>
+    <h1>FARLIGHT</h1>
+    <p class="tagline">Survey of the Vireo Reach</p>
+    <p class="brief">Pilot the survey ship <b>SS Vireo</b> from Lantern Gate across seven
+    uncharted sites. Scan each world, mine the belt for ore, watch your fuel and
+    the mission clock — and bring the survey home before the light runs out.</p>
+    <p class="controls">WASD or arrows to fly · click anywhere to set the autopilot ·
+    hold Space beside a rock to mine · linger in a site's ring to scan it</p>
+    <p class="start">Press <b>Enter</b> or click to launch</p>
+  </div>
+</section>
+
+<!-- Pause screen -->
+<section id="screen-paused" class="overlay hidden">
+  <div class="overlay-card">
+    <h1>PAUSED</h1>
+    <p class="brief">The Reach waits. Press P to keep flying.</p>
+  </div>
+</section>
+
+<!-- Mission-over screen -->
+<section id="screen-over" class="overlay hidden">
+  <div class="overlay-card">
+    <h1 id="over-title">SURVEY COMPLETE</h1>
+    <p id="over-text" class="brief"></p>
+    <p id="over-score" class="score"></p>
+    <p class="start">Press <b>Enter</b> to fly again</p>
+  </div>
+</section>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
