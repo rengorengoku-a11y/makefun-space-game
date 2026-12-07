@@ -1,6 +1,9 @@
 // The screenshot scenes behind ?shot=start|play|scan|end. Each one plays the
-// real rules forward from a fixed seed — nothing here is posed by hand — then
-// paints the scene and sets window.__shotReady for the screenshot tool.
+// real rules forward from a fixed seed — the scanning, mining and docking all
+// run through stepWorld — then paints the scene and sets window.__shotReady
+// for the screenshot tool. The scenes do set the clock, fuel and ore by hand
+// to stage the moment (a mid-flight fuel gauge, a half-full survey ring);
+// the survey progress itself is earned by the rules, never typed in.
 //
 // start: the title screen over the sector, the ship at Lantern Gate.
 // play: mid-flight, two sites surveyed, the log already telling a story.
